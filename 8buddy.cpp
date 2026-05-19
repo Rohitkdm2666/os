@@ -153,6 +153,38 @@ public:
 
         freeBlocks.push_back(blockSize);
 
+        //merge buddies
+        for (size_t i = 0; i < freeBlocks.size(); ++i) {
+            for (size_t j = i + 1; j < freeBlocks.size(); ++j) {
+
+                if (freeBlocks[i] == freeBlocks[j]) {
+
+                    int buddySize = freeBlocks[i] * 2;
+
+                    if (buddySize <= totalMemory) {
+
+                        freeBlocks.erase(
+                            freeBlocks.begin() + j
+                        );
+
+                        freeBlocks.erase(
+                            freeBlocks.begin() + i
+                        );
+
+                        freeBlocks.push_back(buddySize);
+
+                        cout << "Merged into "
+                             << buddySize
+                             << " KB block\n";
+
+                        // restart merging
+                        i = -1;
+                        break;
+                    }
+                }
+            }
+        }
+
         cout << "Deallocated "
              << blockSize
              << " KB\n";
