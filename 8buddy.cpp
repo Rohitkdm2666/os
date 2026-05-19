@@ -80,14 +80,13 @@ public:
         int bestIndex = -1;
         int bestBlock = INT_MAX;
 
-        // search from END to START
-        for (int i = freeBlocks.size() - 1; i >= 0; i--) {
-
+        // BEST-FIT: search from START to END (smallest block >= required)
+        for (size_t i = 0; i < freeBlocks.size(); ++i) {
             if (freeBlocks[i] >= required &&
                 freeBlocks[i] < bestBlock) {
 
                 bestBlock = freeBlocks[i];
-                bestIndex = i;
+                bestIndex = (int)i;
             }
         }
 
